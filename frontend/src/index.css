@@ -1,0 +1,40 @@
+/* Inter - Google Fonts (body/UI text, per 07_UI_DESIGN_SYSTEM.md §4) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* General Sans - Fontshare (headings only, per 07 §4). Fontshare, not Google Fonts -
+   noted explicitly since it's an easy thing to reach for the wrong CDN for later. */
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@500,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-fog font-sans text-ink antialiased;
+    font-size: 14px; /* §4 - 14px default body, not 16px: density over prose comfort */
+    line-height: 20px;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-semibold text-ink;
+  }
+
+  /* Tabular figures for money, dates, and room numbers wherever they appear in
+     a table column - §4. Applied via this utility class, not globally, since
+     most text is prose-like body copy, not columnar data. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Every animation in this app uses only transform/opacity - 07 §20's hard
+     rule for hitting 60fps. Respecting prefers-reduced-motion globally here
+     means individual components don't each have to remember to check it. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
