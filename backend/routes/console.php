@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Artisan;
 |
 */
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
+use Illuminate\Console\Command;
+
+Artisan::command('inspire', function (Command $command) {
+    $command->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
