@@ -1,3 +1,6 @@
+includes:
+  - vendor/nunomaduro/larastan/extension.neon
+
 parameters:
   level: 5
   paths:
@@ -5,5 +8,3 @@ parameters:
     - database
     - routes
     - config
-
-includes: []
